@@ -96,6 +96,7 @@ struct Stream *streamCreateFile( const char *file )
     }
 
     stream->base.receive = _posixFileStreamReceive;
+    stream->base.send = NULL;   /* Files are opened read-only */
     stream->base.close = _posixFileStreamClose;
     stream->file = _posixFileStreamCreate( file );
 
